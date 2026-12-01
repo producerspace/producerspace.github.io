@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect TikTok · Producer Space</title><link rel="stylesheet" href="/style.css"></head>
+<body><main>
+<nav><a href="/">Home</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav>
+<h1>Connect TikTok</h1>
+<p>Sign in with the Producer Space TikTok account and approve the permissions below. This lets our scheduler publish our clips to that account.</p>
+<ul>
+<li><strong>user.info.basic</strong>: confirm which account is connected.</li>
+<li><strong>video.upload / video.publish</strong>: upload our scheduled clips and publish them with their captions.</li>
+</ul>
+<a class="btn" id="go" href="#">Continue with TikTok</a>
+<script>
+const s=crypto.getRandomValues(new Uint32Array(2)).join("");
+sessionStorage.setItem("ps_state",s);
+const q=new URLSearchParams({client_key:"aw5867ybx6i2n3gf",scope:"user.info.basic,video.publish,video.upload",response_type:"code",redirect_uri:"https://producerspace.github.io/callback/",state:s});
+document.getElementById("go").href="https://www.tiktok.com/v2/auth/authorize/?"+q;
+</script>
+</main></body></html>

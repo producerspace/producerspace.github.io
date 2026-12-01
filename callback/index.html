@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connected · Producer Space</title><link rel="stylesheet" href="/style.css"></head>
+<body><main>
+<nav><a href="/">Home</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav>
+<h1 id="h">Connecting…</h1>
+<p id="m"></p>
+<div class="card" id="c" hidden><p style="margin-top:0">Authorization code (single use, expires in a few minutes). Hand it to the scheduler setup to finish connecting:</p><code id="code"></code></div>
+<script>
+const p=new URLSearchParams(location.search);
+const ok=p.get("code")&&(!sessionStorage.getItem("ps_state")||sessionStorage.getItem("ps_state")===p.get("state"));
+if(p.get("error")){document.getElementById("h").textContent="Not connected";document.getElementById("m").textContent=p.get("error_description")||p.get("error");}
+else if(ok){document.getElementById("h").textContent="TikTok account authorized";document.getElementById("m").textContent="The Producer Space scheduler can now publish our scheduled clips to this account.";document.getElementById("code").textContent=p.get("code");document.getElementById("c").hidden=false;}
+else{document.getElementById("h").textContent="Nothing to do here";document.getElementById("m").textContent="This page finishes the TikTok sign-in for the Producer Space scheduler.";}
+</script>
+</main></body></html>
