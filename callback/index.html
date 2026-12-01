@@ -10,7 +10,7 @@
 const p=new URLSearchParams(location.search);
 const ok=p.get("code")&&(!sessionStorage.getItem("ps_state")||sessionStorage.getItem("ps_state")===p.get("state"));
 if(p.get("error")){document.getElementById("h").textContent="Not connected";document.getElementById("m").textContent=p.get("error_description")||p.get("error");}
-else if(ok){document.getElementById("h").textContent="TikTok account authorized";document.getElementById("m").textContent="The Producer Space scheduler can now publish our scheduled clips to this account.";document.getElementById("code").textContent=p.get("code");document.getElementById("c").hidden=false;}
+else if(ok){document.getElementById("h").textContent="Account authorized";document.getElementById("m").textContent="The Producer Space scheduler can now publish our scheduled clips to this account.";document.getElementById("code").textContent=p.get("code");document.getElementById("c").hidden=false;}
 else{document.getElementById("h").textContent="Nothing to do here";document.getElementById("m").textContent="This page finishes the TikTok sign-in for the Producer Space scheduler.";}
 </script>
 </main></body></html>
