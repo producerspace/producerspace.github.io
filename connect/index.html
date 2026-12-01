@@ -14,7 +14,7 @@
 const s=crypto.getRandomValues(new Uint32Array(2)).join("");
 sessionStorage.setItem("ps_state",s);
 const sb=new URLSearchParams(location.search).has("sandbox");
-const q=new URLSearchParams({client_key:sb?"sbaw0959z5s7n3u9hy":"aw5867ybx6i2n3gf",scope:"user.info.basic,video.publish,video.upload",response_type:"code",redirect_uri:"https://producerspace.github.io/callback/",state:s});
+const q=new URLSearchParams({client_key:sb?"sbaw0959z5s7n3u9hy":"aw5867ybx6i2n3gf",scope:"user.info.basic,video.publish,video.upload",response_type:"code",redirect_uri:"https://producerspace.github.io/callback/",state:s,disable_auto_auth:"1"});
 document.getElementById("go").href="https://www.tiktok.com/v2/auth/authorize/?"+q;
 </script>
 </main></body></html>
